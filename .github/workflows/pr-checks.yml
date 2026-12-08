@@ -1,0 +1,61 @@
+name: PR Standards & Hygiene
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+jobs:
+  repo-standards:
+    name: Repository Standards Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate branch name and PR title (on PRs)
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "Checking branch: $HEAD_REF"
+          if ! [[ "$HEAD_REF" =~ ^(feat|fix|chore|docs|refactor|perf|test|build|ci|spike)/DATA-[0-9]+-[a-z0-9-]+$ ]]; then
+            echo "::error::Branch '$HEAD_REF' must match <type>/DATA-<n>-<short-slug> (e.g. feat/DATA-6-protect-main-and-templates)"
+            exit 1
+          fi
+
+          echo "Checking PR title: $PR_TITLE"
+          if ! [[ "$PR_TITLE" =~ ^(feat|fix|chore|docs|refactor|perf|test|build|ci)(\([a-z0-9_-]+\))?!?:.+DATA-[0-9]+ ]]; then
+            echo "::error::PR title '$PR_TITLE' must follow Conventional Commits and carry the ticket key (e.g. feat(repo): add PR and issue templates (DATA-6))"
+            exit 1
+          fi
+
+      - name: Verify required governance templates exist
+        run: |
+          required=(
+            ".github/CODEOWNERS"
+            ".github/pull_request_template.md"
+            ".github/ISSUE_TEMPLATE/bug.md"
+            ".github/ISSUE_TEMPLATE/data_request.md"
+            ".github/ISSUE_TEMPLATE/spike.md"
+          )
+          for f in "${required[@]}"; do
+            if [[ ! -s "$f" ]]; then
+              echo "::error::Missing or empty required file: $f"
+              exit 1
+            fi
+          done
+          echo "All governance templates present."
+
+      - name: Block tracked secret or key files
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env$|(^|/)\.env\..*|\.(pem|key)$' | grep -vE '\.env\.example$' || true)
+          if [[ -n "$bad" ]]; then
+            echo "::error::Tracked secret/credential file(s) detected:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "No secret files tracked."
