@@ -45,6 +45,8 @@ jobs:
             ".sqlfluff"
             "CONTRIBUTING.md"
             "CHANGELOG.md"
+            "docs/adr/README.md"
+            "docs/adr/template.md"
           )
           for f in "${required[@]}"; do
             if [[ ! -s "$f" ]]; then

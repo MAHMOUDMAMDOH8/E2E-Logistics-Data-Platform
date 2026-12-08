@@ -9,7 +9,7 @@ End-to-end cloud data platform (Databricks Unity Catalog, Lakeflow / Spark Decla
 | `.github/` | PR template, issue templates (`bug`, `data_request`, `spike`), `CODEOWNERS`, and CI workflows |
 | `CONTRIBUTING.md` | Branch naming, Conventional Commits (types, scopes, ticket-key rule), CHANGELOG, and release policy |
 | `CHANGELOG.md` | Release history (`Unreleased` through `v0.1.0`–`v1.0.0`, one release tag per project) |
-| `docs/adr/` | Architecture Decision Records (starting with `0001-platform.md`) |
+| [`docs/adr/`](docs/adr/README.md) | Architecture Decision Records ([index](docs/adr/README.md) and [template](docs/adr/template.md), starting with `0001-platform.md`) |
 | `docs/metrics/` | Agreed business metric definitions and ownership |
 | `ingestion/` | Source extractors & landing pipelines (WMS, AX 2012, Salesforce API, Carrier API, IoT, EDI/files) |
 | `transform/` | Bronze → Silver → Gold data models and data-quality quarantine rules |
