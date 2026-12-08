@@ -43,6 +43,8 @@ jobs:
             ".github/ISSUE_TEMPLATE/spike.md"
             ".pre-commit-config.yaml"
             ".sqlfluff"
+            "CONTRIBUTING.md"
+            "CHANGELOG.md"
           )
           for f in "${required[@]}"; do
             if [[ ! -s "$f" ]]; then

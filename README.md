@@ -7,6 +7,8 @@ End-to-end cloud data platform (Databricks Unity Catalog, Lakeflow / Spark Decla
 | Path | Purpose |
 | :--- | :--- |
 | `.github/` | PR template, issue templates (`bug`, `data_request`, `spike`), `CODEOWNERS`, and CI workflows |
+| `CONTRIBUTING.md` | Branch naming, Conventional Commits (types, scopes, ticket-key rule), CHANGELOG, and release policy |
+| `CHANGELOG.md` | Release history (`Unreleased` through `v0.1.0`–`v1.0.0`, one release tag per project) |
 | `docs/adr/` | Architecture Decision Records (starting with `0001-platform.md`) |
 | `docs/metrics/` | Agreed business metric definitions and ownership |
 | `ingestion/` | Source extractors & landing pipelines (WMS, AX 2012, Salesforce API, Carrier API, IoT, EDI/files) |
@@ -24,6 +26,7 @@ End-to-end cloud data platform (Databricks Unity Catalog, Lakeflow / Spark Decla
 3. **Conventional Commits:** Every commit subject carries the Tracker key, e.g. `feat(repo): add PR and issue templates (DATA-6)`.
 4. **Pull Request & Self-Review:** Open a PR using `.github/pull_request_template.md`, complete the self-review checklist on GitHub, ensure CI checks are green, and squash-merge.
 5. **Secrets Policy:** Never commit `.env` files, tokens, passwords, API keys, private keys, or connection strings with credentials (per Security policy, any secret pushed to a remote is treated as leaked and rotated).
+6. **Releases & Changelog:** Every project concludes with an annotated release tag (`v0.1.0` at the end of Project 1 through `v1.0.0` at Project 8) and curated notes in [CHANGELOG.md](CHANGELOG.md). Full commit types, scopes, and release steps live in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Pre-commit Hooks (Secrets, Python & SQL)
 
