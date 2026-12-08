@@ -1,0 +1,30 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+harborline-lab/.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# dbt & Databricks
+target/
+dbt_packages/
+logs/
+.databricks/
+
+# Local data extracts
+data/
+*.parquet
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
