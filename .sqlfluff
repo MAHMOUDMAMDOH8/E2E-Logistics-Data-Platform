@@ -1,0 +1,3 @@
+[sqlfluff]
+# Provisional dialect; revisit after the platform decision ADR (P1.S2.T1).
+dialect = ansi

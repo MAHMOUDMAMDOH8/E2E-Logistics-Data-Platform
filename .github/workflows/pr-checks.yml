@@ -41,6 +41,8 @@ jobs:
             ".github/ISSUE_TEMPLATE/bug.md"
             ".github/ISSUE_TEMPLATE/data_request.md"
             ".github/ISSUE_TEMPLATE/spike.md"
+            ".pre-commit-config.yaml"
+            ".sqlfluff"
           )
           for f in "${required[@]}"; do
             if [[ ! -s "$f" ]]; then
@@ -52,7 +54,7 @@ jobs:
 
       - name: Block tracked secret or key files
         run: |
-          bad=$(git ls-files | grep -E '(^|/)\.env$|(^|/)\.env\..*|\.(pem|key)$' | grep -vE '\.env\.example$' || true)
+          bad=$(git ls-files | grep -E '(^|/)\.env$|(^|/)\.env\..*|\.(pem|key)$' | grep -vE '\.env\.(example|sample|template|demo)$' || true)
           if [[ -n "$bad" ]]; then
             echo "::error::Tracked secret/credential file(s) detected:"
             echo "$bad"
