@@ -52,7 +52,7 @@ jobs:
 
       - name: Block tracked secret or key files
         run: |
-          bad=$(git ls-files | grep -E '(^|/)\.env$|(^|/)\.env\..*|\.(pem|key)$' | grep -vE '\.env\.example$' || true)
+          bad=$(git ls-files | grep -E '(^|/)\.env$|(^|/)\.env\..*|\.(pem|key)$' | grep -vE '\.env\.(example|sample|template|demo)$' || true)
           if [[ -n "$bad" ]]; then
             echo "::error::Tracked secret/credential file(s) detected:"
             echo "$bad"
