@@ -20,17 +20,7 @@ End-to-end cloud medallion data platform built on **Microsoft Fabric** (OneLake 
 
 | Path | Purpose |
 | :--- | :--- |
-| [`.github/`](.github/) | Pull Request template, issue templates (`bug`, `data_request`, `spike`), `CODEOWNERS`, and PR Standards CI workflow |
-| [`fabric/`](fabric/README.md) | Microsoft Fabric Lakehouse architecture, Data Factory pipelines, and PySpark medallion notebooks |
-| [`fabric/Wms/`](fabric/Wms/README.md) | End-to-end **WMS Source → `lh_bronze` → `lh_silver`** pipeline (`pl_wms_etl`), typed config (`Silver_config.ipynb`), and SCD1/DQ engine (`bronze to silver.ipynb`) |
-| [`docs/adr/`](docs/adr/README.md) | Architecture Decision Records ([index](docs/adr/README.md) and [template](docs/adr/template.md)) |
-| `docs/lineage/` | Interactive HTML column-level lineage & Kimball Star-Schema explorer across all 7 source systems |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch naming, Conventional Commits (types, scopes, ticket-key rule), `CHANGELOG`, and release policy |
-| [`CHANGELOG.md`](CHANGELOG.md) | Curated release notes (`Unreleased` through `v0.1.0`–`v1.0.0`, one tag per project) |
-| [`.pre-commit-config.yaml`](.pre-commit-config.yaml) | Pinned `gitleaks`, `ruff` (configured via [`ruff.toml`](ruff.toml)), `sqlfluff` ([`.sqlfluff`](.sqlfluff)), and file hygiene hooks |
-| `harborline-lab/` | Upstream simulated 3PL source environment (PostgreSQL 17 + Mock REST/EDI/Files on Docker / GitHub Codespaces) |
 
----
 
 ## Engineering Workflow
 
@@ -38,8 +28,7 @@ End-to-end cloud medallion data platform built on **Microsoft Fabric** (OneLake 
 2. **Branch per ticket:** Cut from `main` using `<type>/DATA-<n>-<short-slug>` (e.g., `feat/DATA-26-fabric-wms-bronze-to-silver`).
 3. **Conventional Commits:** Every commit subject (<= 72 chars) carries the Tracker key at the end, e.g. `feat(wms): add Fabric WMS Bronze-to-Silver pipeline (DATA-26)`.
 4. **Pull Request & Self-Review:** Open a PR using `.github/pull_request_template.md`, complete the self-review checklist on GitHub, ensure CI checks are green, and squash-merge.
-5. **Secrets & PII Policy:** Never commit `.env` files, tokens, passwords, private keys, or Restricted consumer PII (`wms.order_header.ship_to_*`). Any secret pushed to a remote is treated as compromised and rotated immediately.
-6. **Releases & Changelog:** Every project concludes with an annotated release tag (`v0.1.0` at Project 1 through `v1.0.0` at Project 8) and curated notes in [CHANGELOG.md](CHANGELOG.md). Full rules live in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 
 ---
 
