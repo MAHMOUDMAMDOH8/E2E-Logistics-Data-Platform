@@ -1,0 +1,5 @@
+target-version = "py311"
+builtins = ["spark", "display", "dbutils", "mssparkutils"]
+
+[lint.per-file-ignores]
+"*.ipynb" = ["BLE001"]
