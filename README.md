@@ -10,7 +10,9 @@ End-to-end cloud medallion data platform built on **Microsoft Fabric** (OneLake 
 | :--- | :--- | :--- |
 | **Repo Governance & Security** | Live (`main`) | Protected `main` ruleset, PR/issue templates, `CODEOWNERS`, GitHub Actions PR hygiene checks (`DATA-6`), pinned `pre-commit` hooks (`gitleaks`, `ruff`, `sqlfluff`) (`DATA-7`), release policy (`DATA-8`), and ADR framework (`DATA-9`). |
 | **Fabric Environments & Connectivity** | Live (`Harborline-Dev`) | Workspaces `Harborline-Dev` & `Harborline-Prod`; schema-enabled Lakehouses `lh_bronze`, `lh_silver`, `lh_gold`; outbound-only On-Premises Data Gateway (`Harborline-Gateway`) bridging Codespace PostgreSQL (`127.0.0.1:5432`). |
-
+| **WMS Source → Bronze → Silver (`28` tables)** | Live ([`fabric/Wms/`](fabric/Wms/README.md)) | Orchestrated in `pl_wms_etl`: `24` incremental tables + `4` full-copy tables landed into `lh_bronze.wms.*`, governed by typed `WMS.silver_table_config`, row-level DQ quarantine, PII stripping (`ship_to_*` excluded), watermark state (`WMS.silver_load_state`), and run auditing (`WMS.silver_audit`) in `lh_silver` (`DATA-26`). |
+| **E2E Star-Schema & Column Lineage** | Available locally | Interactive 4-layer explorer across all `86` source datasets, Bronze, Silver, and Gold Conformed Dimensions & Marts in `docs/lineage/harborline_column_lineage.html`. |
+| **Next Up** | Planned | SCD Type 2 Silver support (`wms.billing_rate`, `wms.material`), AX 2012 & Salesforce client crosswalk ingestion, Gold Star-Schema Dimensions/Facts, and `P1-D1` Data Platform Health dashboard. |
 
 ---
 
@@ -18,7 +20,6 @@ End-to-end cloud medallion data platform built on **Microsoft Fabric** (OneLake 
 
 | Path | Purpose |
 | :--- | :--- |
-
 
 
 ## Engineering Workflow
